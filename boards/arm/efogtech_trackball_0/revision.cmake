@@ -1,0 +1,5 @@
+if(NOT DEFINED BOARD_REVISION)
+  set(BOARD_REVISION "pmw3610")
+elseif(NOT BOARD_REVISION MATCHES "^(pmw3610|paw3395)$")
+  message(FATAL_ERROR "Unsupported revision ${BOARD_REVISION} for ${BOARD}, use pmw3610 or paw3395")
+endif()
