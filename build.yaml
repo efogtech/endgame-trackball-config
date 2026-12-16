@@ -22,3 +22,8 @@ include:
   - board: efogtech_trackball_0
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     snippet: studio-rpc-usb-uart zmk-usb-logging
+    artifact-name: endgame
+  - board: efogtech_trackball_0@paw3395
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    snippet: studio-rpc-usb-uart zmk-usb-logging
+    artifact-name: endgame-paw3395
