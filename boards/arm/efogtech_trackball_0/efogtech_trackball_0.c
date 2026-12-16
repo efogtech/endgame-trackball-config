@@ -32,6 +32,9 @@
 #define DT_DRV_COMPAT zmk_endgame
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
+// PAW3395 builds report the major version plus 100
+#define FW_VER_MAJOR (CONFIG_BOARD_EFOGTECH_0_VER_MAJOR + (IS_ENABLED(CONFIG_PAW3395) ? 100 : 0))
+
 #if IS_ENABLED(CONFIG_SHELL)
 #define shprint(_sh, _fmt, ...) \
 do { \
@@ -40,7 +43,7 @@ do { \
 } while (0)
 
 static int cmd_version(const struct shell *sh, const size_t argc, char **argv) {
-    shprint(sh, "Firmware: v%d.%d.%d", CONFIG_BOARD_EFOGTECH_0_VER_MAJOR, CONFIG_BOARD_EFOGTECH_0_VER_MINOR, CONFIG_BOARD_EFOGTECH_0_VER_PATCH);
+    shprint(sh, "Firmware: v%d.%d.%d", FW_VER_MAJOR, CONFIG_BOARD_EFOGTECH_0_VER_MINOR, CONFIG_BOARD_EFOGTECH_0_VER_PATCH);
     return 0;
 }
 
@@ -63,7 +66,7 @@ static int cmd_output(const struct shell *sh, const size_t argc, char **argv) {
 }
 
 static int cmd_status(const struct shell *sh, const size_t argc, char **argv) {
-    shprint(sh, "Firmware: v%d.%d.%d", CONFIG_BOARD_EFOGTECH_0_VER_MAJOR, CONFIG_BOARD_EFOGTECH_0_VER_MINOR, CONFIG_BOARD_EFOGTECH_0_VER_PATCH);
+    shprint(sh, "Firmware: v%d.%d.%d", FW_VER_MAJOR, CONFIG_BOARD_EFOGTECH_0_VER_MINOR, CONFIG_BOARD_EFOGTECH_0_VER_PATCH);
     shprint(sh, "Battery: %u%%%s", zmk_battery_state_of_charge(), zmk_usb_is_powered() ? " (not accurate when USB power present)" : "");
     return 0;
 }
